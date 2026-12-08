@@ -231,10 +231,14 @@ def _randomize_file(filename: str):
     # get random bytes
     rand = _os.urandom(length)
     print('Randomizing:', filename)
-    # open file
-    with open(filename, 'wb') as fp:
-        # write random bytes
-        fp.write(rand)
+    try:
+        # open file
+        with open(filename, 'wb') as fp:
+            # write random bytes
+            fp.write(rand)
+    except Exception as ex:
+        print('Unable to randomize...', ex)
+        print(ex)
 
 def randomize(filename_or_directory: str):
     """Recursively randomizes a file, or files in the given directory"""
