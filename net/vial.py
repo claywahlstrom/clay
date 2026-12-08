@@ -39,7 +39,7 @@ class Html(clay.models.Static):
         anchor_str = md_str
         # restrict findall to only take chars inside explicit [] and ()
         # by using [^\[]
-        groups = re.findall('\[([^\[]*)\]\(([^\[]*)\)', md_str)
+        groups = re.findall(r'\[([^\[]*)\]\(([^\[]*)\)', md_str)
         for text, link in groups:
             reconstructed = '[{}]({})'.format(text, link)
             anchored = '<a target="_blank" href="{}">{}~^</a>'.format(link, text)

@@ -480,7 +480,7 @@ class YtVidApiClient:
         if self._duration is not None:
             return self._duration
         content = self._get_metadata(self._soup.html.head, 'meta[itemprop=duration]')
-        found = _re.findall('(\d+)M(\d+)S', content)
+        found = _re.findall(r'(\d+)M(\d+)S', content)
         m, s = found[0] if len(found) > 0 else ('0', '0')
         m_int, s_int = int(m), int(s)
         h_int = 0

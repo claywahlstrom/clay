@@ -219,7 +219,7 @@ class CourseCatalogUW(object):
                 if len(parts[1]) < 3 or '-' in parts[1]: # if not specific class
                     levels = list(map(int, parts[1].split('-')))
                     # remove spaces for oddly named titles and departments
-                    numbers = [int(_re.findall('\d+', item.get_text().lower().replace(' ', ''))[0]) for item in found]
+                    numbers = [int(_re.findall(r'\d+', item.get_text().lower().replace(' ', ''))[0]) for item in found]
                     for i, level in enumerate(levels):
                         while len(str(levels[i])) < 3:
                             levels[i] *= 10

@@ -79,7 +79,7 @@ class Essay(object):
     def find_extraspace(self) -> None:
         """Finds extra spaces, ex. ' .' and '  '"""
         print('Extraspace')
-        print(_re.findall('(.{6}  .{6})|(.{6} \.[ \w\n]{6})', self.text))
+        print(_re.findall(r'(.{6}  .{6})|(.{6} \.[ \w\n]{6})', self.text))
 
     def find_firstnlast(self, pdelim: str='\n') -> None:
         """Simplifies long texts"""
@@ -88,7 +88,7 @@ class Essay(object):
             print('Please check your pdelim arg')
             return
         for p in spl:
-            f = _re.findall('([A-Z][^\.!?]*[\.!?]) [A-Z]', p)
+            f = _re.findall(r'([A-Z][^\.!?]*[\.!?]) [A-Z]', p)
             try:
                 first, last = '[0] ' + f[0], '[-1] ' + f[-1]
                 print(first)
@@ -101,13 +101,13 @@ class Essay(object):
         """Finds unexpected capitals"""
         print('Mid caps')
         mids = list(filter(lambda sent: not('I' in sent),
-                           list(_re.findall('\w+ [A-Z]+.{6}', self.text)))) # range for context
+                           list(_re.findall(r'\w+ [A-Z]+.{6}', self.text)))) # range for context
         print(mids)
 
     def find_pronouns(self) -> None:
         """Finds uncapitalized I's and prints the result"""
         print('Pronouns (I\'s)')
-        print(_re.findall('.{6} i .{6}', self.text))
+        print(_re.findall(r'.{6} i .{6}', self.text))
 
     def find_topics(self) -> None:
         """Finds topic sentences and prints the result"""
@@ -117,7 +117,7 @@ class Essay(object):
     def find_wrongcaps(self) -> None:
         """Displays unexpected capitals"""
         print('Possibly wrong caps')
-        print(_re.findall('.{5}\. [a-z0-9].{5}', self.text))
+        print(_re.findall(r'.{5}\. [a-z0-9].{5}', self.text))
 
     def fix_quotes(self) -> None:
         """Replaces curly quotes with straight ones"""
@@ -139,7 +139,7 @@ class Essay(object):
         Found using MLA parenthetical standards
 
         """
-        parens = _re.findall('\(.*\)', self.text)
+        parens = _re.findall(r'\(.*\)', self.text)
         parens = _rmdup(parens)
         if http_only:
             parens = [x for x in parens if 'http' in x]
@@ -153,11 +153,11 @@ class Essay(object):
 
     def get_sentence_count(self) -> int:
         """Returns # of sentences"""
-        return len(_re.findall('\.\s', replace_smart_quotes(self.text).replace('"', '')))
+        return len(_re.findall(r'\.\s', replace_smart_quotes(self.text).replace('"', '')))
 
     def get_topics(self) -> list:
         """Returns list of topic sentences"""
-        return _re.findall('\n([A-Z][^\.!?]*[\.!?]) ', self.text)
+        return _re.findall(r'\n([A-Z][^\.!?]*[\.!?]) ', self.text)
 
     def get_word_count(self, ignore_headings: bool=True) -> int:
         """Returns # of words"""

@@ -166,11 +166,11 @@ class FileSizeReport(object):
 
     An exmaple of output:
 
-    .\align.py | 587
-    .\badquotes.txt | 308
-    .\boxes.py | 2027
-    .\collections.py | 3391
-    .\collections_test.txt | 1363
+    .\\align.py | 587
+    .\\badquotes.txt | 308
+    .\\boxes.py | 2027
+    .\\collections.py | 3391
+    .\\collections_test.txt | 1363
     ...
 
     TODO: file IO
